@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yamaguchi Prestamos</title>
+<style>
+:root{--g:#1f8a4c;--gd:#146437;--y:#f2b632;--bg:#f4faf6;--t:#1b2a22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--t);background:var(--bg);line-height:1.65}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;position:sticky;top:0;z-index:5;box-shadow:0 1px 6px #0002}
+header img{height:42px;display:block}
+.lang button{border:1px solid var(--g);background:#fff;color:var(--g);padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+.lang button.on{background:var(--g);color:#fff}
+.hero{background:linear-gradient(135deg,#1f8a4c,#0e4a29);color:#fff;padding:56px 16px 64px;text-align:center}
+.hero h1{margin:0 auto 12px;font-size:1.9rem;max-width:680px;line-height:1.3}
+.hero p{max-width:600px;margin:0 auto;opacity:.95}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin:20px 6px 0}
+.b1{background:var(--y);color:#3a2a00}.b2{border:2px solid #fff;color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.facts span{background:#ffffff22;border-radius:20px;padding:6px 14px;font-size:.88rem}
+section{max-width:900px;margin:0 auto;padding:40px 16px}
+h2{color:var(--gd);text-align:center;margin:0 0 6px;font-size:1.5rem}
+.sub{text-align:center;margin:0 0 24px;color:#456}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g)}
+.card .ic{font-size:1.8rem}
+.card b{display:block;margin:6px 0 4px;color:var(--gd)}
+.alt{background:#fff}
+.stat{background:var(--y);color:#3a2a00;text-align:center;padding:14px;font-size:1.05rem}.stat b{font-size:1.6rem}
+.sim{max-width:640px;margin:auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px #0001;display:grid;gap:12px}
+.sim input[type=range]{padding:0}
+.res{background:#eaf7ef;border-radius:10px;padding:14px;text-align:center}.res b{font-size:1.6rem;color:var(--gd);display:block}
+.res small{display:block;color:#456;margin-top:6px}
+.steps .card{border-top-color:var(--y);text-align:center}
+.n{width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:inline-grid;place-items:center;font-weight:800}
+.note{background:#fff8e6;border-left:4px solid var(--y);padding:12px 16px;border-radius:6px;margin-top:20px;font-size:.9rem}
+form{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #0001;display:grid;gap:12px;max-width:640px;margin:auto}
+label{font-size:.9rem;font-weight:600;display:grid;gap:4px}
+input{padding:10px;border:1px solid #bcd;border-radius:6px;font:inherit;width:100%}
+form button{background:var(--g);color:#fff;border:0;padding:14px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
+footer{background:#0e2a1a;color:#cfe;padding:28px 16px;font-size:.85rem;text-align:center}
+footer a{color:#cfe}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="logo.svg" alt="Yamaguchi Prestamos"></a>
+  <div class="lang"><button id="bja" class="on" onclick="setLang('ja')">日本語</button> <button id="bpt" onclick="setLang('pt')">Português</button></div>
+</header>
+
+<div class="hero">
+  <h1 data-i="h1"></h1>
+  <p data-i="sub"></p>
+  <a class="btn b1" href="#form" data-i="cta"></a><a class="btn b2" href="#loans" data-i="cta2"></a>
+  <div class="facts"><span data-i="f1"></span><span data-i="f2"></span><span data-i="f3"></span></div>
+</div>
+
+<div class="stat"><b>100+</b> <span data-i="st"></span></div>
+
+<section>
+  <h2 data-i="hw"></h2>
+  <p class="sub" data-i="hws"></p>
+  <div class="grid">
+    <div class="card"><div class="ic">🗣️</div><b data-i="w1t"></b><span data-i="w1"></span></div>
+    <div class="card"><div class="ic">🌎</div><b data-i="w2t"></b><span data-i="w2"></span></div>
+    <div class="card"><div class="ic">📱</div><b data-i="w3t"></b><span data-i="w3"></span></div>
+    <div class="card"><div class="ic">🛡️</div><b data-i="w4t"></b><span data-i="w4"></span></div>
+  </div>
+</section>
+
+<div class="alt"><section id="loans">
+  <h2 data-i="hl"></h2>
+  <p class="sub" data-i="hls"></p>
+  <div class="grid">
+    <div class="card"><div class="ic">💴</div><b data-i="l1t"></b><span data-i="l1"></span></div>
+    <div class="card"><div class="ic">🏠</div><b data-i="l2t"></b><span data-i="l2"></span></div>
+    <div class="card"><div class="ic">🚗</div><b data-i="l3t"></b><span data-i="l3"></span></div>
+    <div class="card"><div class="ic">🤝</div><b data-i="l4t"></b><span data-i="l4"></span></div>
+  </div>
+  <div class="note" data-i="cond"></div>
+</section></div>
+
+<div class="alt"><section id="sim">
+  <h2 data-i="hsim"></h2>
+  <p class="sub" data-i="hsims"></p>
+  <div class="sim">
+    <label><span data-i="sa"></span>: <b id="vA"></b><input id="rA" type="range" min="150000" max="5000000" step="50000" value="500000" oninput="calc()"></label>
+    <label><span data-i="sm"></span>: <b id="vM"></b><input id="rM" type="range" min="3" max="60" step="1" value="12" oninput="calc()"></label>
+    <div class="res"><span data-i="sp"></span><b id="oP"></b><small><span data-i="stt"></span> <span id="oT"></span> · <span data-i="si"></span> <span id="oI"></span></small><small data-i="sn"></small></div>
+    <a class="btn b1" style="text-align:center;margin:0" href="#form" data-i="cta"></a>
+  </div>
+</section></div>
+
+<section>
+  <h2 data-i="hs"></h2>
+  <p class="sub" data-i="hss"></p>
+  <div class="grid steps">
+    <div class="card"><span class="n">1</span><b data-i="s1t"></b><span data-i="s1"></span></div>
+    <div class="card"><span class="n">2</span><b data-i="s2t"></b><span data-i="s2"></span></div>
+    <div class="card"><span class="n">3</span><b data-i="s3t"></b><span data-i="s3"></span></div>
+  </div>
+</section>
+
+<div class="alt"><section id="form">
+  <h2 data-i="hf"></h2>
+  <p class="sub" data-i="hfs"></p>
+  <form onsubmit="return send(event)">
+    <label><span data-i="l_ln"></span><input name="ln" required></label>
+    <label><span data-i="l_fn"></span><input name="fn" required></label>
+    <label><span data-i="l_country"></span><input name="country" required></label>
+    <label><span data-i="l_city"></span><input name="city" required></label>
+    <label><span data-i="l_addr"></span><input name="addr" required></label>
+    <label><span data-i="l_zip"></span><input name="zip" required></label>
+    <label><span data-i="l_tel"></span><input name="tel" type="tel" required></label>
+    <label><span data-i="l_mail"></span><input name="mail" type="email" required></label>
+    <button type="submit" data-i="send"></button>
+  </form>
+</section></div>
+
+<footer>
+  <p><b data-i="reg"></b></p>
+  <p>〒220-0012 3-chōme-1-1 Minatomirai, Nishi Ward, Yokohama, Kanagawa</p>
+  <p>emprestimojp81@gmail.com · WhatsApp +229 60 94 68 68 · TikTok: kizuna-creditos</p>
+  <p><a href="legal.html#terms" data-i="lk1"></a> · <a href="legal.html#consumer" data-i="lk2"></a> · <a href="legal.html#privacy" data-i="lk3"></a></p>
+</footer>
+
+<script>
+var WHATSAPP="22960946868";
+// Taxa ANUAL usada no simulador. Deve respeitar o limite legal (利息制限法): 20% (<¥100.000), 18% (<¥1.000.000), 15% (>=¥1.000.000).
+var RATE_ANNUAL=0.15;
+function yen(n){return "¥"+Math.round(n).toLocaleString("ja-JP")}
+function calc(){
+  var a=+document.getElementById("rA").value,m=+document.getElementById("rM").value,r=RATE_ANNUAL/12;
+  var p=r?a*r/(1-Math.pow(1+r,-m)):a/m,t=p*m;
+  document.getElementById("vA").textContent=yen(a);document.getElementById("vM").textContent=m;
+  document.getElementById("oP").textContent=yen(p);document.getElementById("oT").textContent=yen(t);document.getElementById("oI").textContent=yen(t-a);
+  window.simText=a+" / "+m;
+}
+var T={
+ja:{
+ h1:"日本で暮らすラテン系の方の、頼れるローンパートナー",
+ sub:"言葉の壁や在留外国人であることで、融資をあきらめていませんか？Yamaguchiは、あなたの言葉でていねいにご相談を伺います。",
+ cta:"今すぐ申し込む",cta2:"ローンの種類を見る",
+ f1:"✔ ポルトガル語・日本語対応",f2:"✔ WhatsAppで簡単申込み",f3:"✔ 月100人以上が利用",
+ st:"毎月100人以上のお客様にご満足いただいています",hw:"Yamaguchiが選ばれる理由",hws:"お客様との信頼関係を何よりも大切にしています。",
+ hsim:"返済シミュレーション",hsims:"借入額と期間を選ぶだけ。毎月の返済額の目安がわかります。",sa:"借入額",sm:"返済期間（月）",sp:"毎月の返済額（目安）",stt:"返済総額：",si:"利息合計：",sn:"※シミュレーションは目安です。実際の条件は審査後、契約前の書面でご確認ください。",
+ w1t:"あなたの言葉で相談",w1:"日本語とポルトガル語で、契約内容までわかりやすく説明します。",
+ w2t:"外国籍の方を歓迎",w2:"日本に暮らすラテン系の方のために生まれた会社です。",
+ w3t:"申込みはスマホで完結",w3:"フォームに入力して、WhatsAppで送るだけ。来店は不要です。",
+ w4t:"安心・透明な取引",w4:"登録貸金業者。契約前に条件を書面でお渡しし、総量規制を守ります。",
+ hl:"ローンのご案内",hls:"ご希望に合わせて、お選びいただけます。",
+ l1t:"個人ローン",l1:"生活費、急な出費、帰省費用などに。",
+ l2t:"住宅ローン",l2:"住まいの購入・資金計画をサポートします。",
+ l3t:"自動車購入ローン",l3:"通勤や家族のための車の購入に。",
+ l4t:"各種ファイナンス",l4:"ご事情に合わせたご融資をご相談ください。",
+ cond:"ご融資額：15万円〜2億5,000万円。実質年率は審査後、契約前の書面に明記します（利息制限法の範囲内）。返済が正当な理由なく遅れた場合は、法令の範囲内で遅延損害金が発生します。総量規制により、借入総額は年収の3分の1までです。",
+ hs:"ご利用の流れ",hss:"かんたん3ステップ",
+ s1t:"シミュレーション＆登録",s1:"返済額を確認し、登録フォームに入力します。",
+ s2t:"WhatsAppで送信",s2:"担当者がメッセージを受け取り、ご連絡します。",
+ s3t:"審査・ご契約",s3:"条件を書面でご確認のうえ、ご契約です。",
+ hf:"新規登録フォーム",hfs:"送信するとWhatsAppが開きます。担当者が金額や期間を確認します。",
+ l_ln:"姓",l_fn:"名",l_country:"国籍",l_city:"市区町村",l_addr:"住所",l_zip:"郵便番号",l_tel:"電話番号",l_mail:"メールアドレス",
+ l_amount:"希望金額（円）",l_dur:"返済期間",l_obj:"資金の使い道",l_sal:"月収（手取り・円）",l_job:"職業",l_emp:"勤務先",l_sen:"勤続年数",
+ send:"WhatsAppで送信",
+ lk1:"ご利用条件",lk2:"消費者保護",lk3:"プライバシーポリシー",
+ reg:"貸金業登録：関東財務局長 (13) 第00265号",msg:"【新規登録】"},
+pt:{
+ h1:"O parceiro de confiança dos latinos que vivem no Japão",
+ sub:"Já desistiu de pedir crédito por causa do idioma ou por ser estrangeiro? A Yamaguchi atende você na sua língua, com respeito e clareza.",
+ cta:"Solicitar agora",cta2:"Ver empréstimos",
+ f1:"✔ Atendimento em português e japonês",f2:"✔ Pedido simples pelo WhatsApp",f3:"✔ +100 clientes por mês",
+ st:"clientes satisfeitos por mês",hw:"Por que escolher a Yamaguchi",hws:"Construímos relações de confiança com cada cliente.",
+ hsim:"Simulador de empréstimo",hsims:"Escolha o valor e o prazo e veja uma estimativa da parcela mensal.",sa:"Valor",sm:"Prazo (meses)",sp:"Parcela mensal (estimativa)",stt:"Total a pagar:",si:"Juros totais:",sn:"* Simulação apenas indicativa. As condições reais constam no documento entregue antes do contrato.",
+ w1t:"Atendimento na sua língua",w1:"Explicamos tudo em português e japonês, inclusive o contrato.",
+ w2t:"Estrangeiros são bem-vindos",w2:"Uma empresa criada para os latinos que vivem no Japão.",
+ w3t:"Pedido pelo celular",w3:"Preencha o formulário e envie pelo WhatsApp. Sem sair de casa.",
+ w4t:"Seguro e transparente",w4:"Credor registrado. Entregamos as condições por escrito antes do contrato e respeitamos o limite de 1/3 da renda.",
+ hl:"Nossos empréstimos",hls:"Escolha a opção que combina com você.",
+ l1t:"Empréstimo pessoal",l1:"Para despesas do dia a dia, imprevistos e viagens à terra natal.",
+ l2t:"Financiamento imobiliário",l2:"Apoio na compra da sua casa e no planejamento financeiro.",
+ l3t:"Compra de carro",l3:"Para o trabalho e para a família.",
+ l4t:"Outros financiamentos",l4:"Fale conosco sobre a sua necessidade.",
+ cond:"Valor: de ¥150.000 a ¥250.000.000. A taxa anual efetiva é informada por escrito antes do contrato, dentro dos limites da lei. Em caso de atraso sem justificativa, há multa por atraso dentro do limite legal. Pela regra do 総量規制, o total emprestado é limitado a 1/3 da renda anual.",
+ hs:"Como funciona",hss:"3 passos simples",
+ s1t:"Simule e cadastre-se",s1:"Veja a parcela e preencha o formulário de inscrição.",
+ s2t:"Envie pelo WhatsApp",s2:"Recebemos a mensagem e entramos em contato.",
+ s3t:"Análise e contrato",s3:"Você confere as condições por escrito e assina.",
+ hf:"Formulário de inscrição",hfs:"Ao enviar, o WhatsApp será aberto e nossa equipe confirma valor e prazo com você.",
+ l_ln:"Sobrenome",l_fn:"Nome",l_country:"País",l_city:"Cidade",l_addr:"Endereço",l_zip:"Código postal",l_tel:"Telefone",l_mail:"E-mail",
+ l_amount:"Valor desejado (¥)",l_dur:"Prazo do empréstimo",l_obj:"Finalidade",l_sal:"Salário mensal líquido (¥)",l_job:"Profissão",l_emp:"Empregador",l_sen:"Tempo de empresa",
+ send:"Enviar pelo WhatsApp",
+ lk1:"Termos e condições",lk2:"Proteção ao consumidor",lk3:"Política de privacidade",
+ reg:"Registro FSA: 関東財務局長 (13) 第00265号",msg:"[NOVA INSCRIÇÃO]"}};
+var lang="ja";
+function setLang(l){
+  lang=l;try{localStorage.setItem("kz_lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.getElementById("bja").className=l=="ja"?"on":"";
+  document.getElementById("bpt").className=l=="pt"?"on":"";
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.dataset.i]});
+}
+function send(ev){
+  ev.preventDefault();
+  var f=ev.target,t=T[lang],keys=["ln","fn","country","city","addr","zip","tel","mail"],text=t.msg+"\n";
+  keys.forEach(function(k){text+=t["l_"+k]+": "+f.elements[k].value+"\n"});
+  text+=(lang=="ja"?"シミュレーション（金額/月数）: ":"Simulação (valor/meses): ")+(window.simText||"-")+"\n";
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank");
+  return false;
+}
+var sl="ja";try{sl=localStorage.getItem("kz_lang")||"ja"}catch(e){}
+setLang(sl);calc();
+</script>
+</body>
+</html>
